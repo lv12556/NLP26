@@ -86,7 +86,7 @@ function generateAIResponse(emojiSeq: EmojiEntry[]): AIResponse {
   const allLayers = new Set<string>()
   const allEmotions: string[] = []
 
-  emojiSeq.forEach((entry, i) => {
+  emojiSeq.forEach((entry) => {
     const meaning = entry.meaning[0]
     const layer = layerNames[entry.urban_layer] || entry.urban_layer
     const beh = entry.behavior

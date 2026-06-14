@@ -1,8 +1,8 @@
-import { useState, useMemo, Suspense } from 'react'
+import { useState, useMemo, Suspense, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Text } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
-import { DataProvider, useData, DataForm, EmojiGene } from '../context/DataContext'
+import { useData, type DataForm, type EmojiGene } from '../context/DataContext'
 
 /* ─────────────────────────────────────────────
    Constants
@@ -13,8 +13,6 @@ const layerColors: Record<string, string> = {
 }
 const formLabels: Record<DataForm, string> = { INPUT: 'EXPRESSION', PARTICLE: 'DECONSTRUCTION', NETWORK: 'DISTRIBUTION', ANALYSIS: 'UNDERSTANDING', DNA: 'ENCODING' }
 const forms: DataForm[] = ['INPUT', 'PARTICLE', 'NETWORK', 'ANALYSIS', 'DNA']
-
-function lerp(a: number, b: number, t: number) { return a + (b - a) * t }
 
 /* ─────────────────────────────────────────────
    3D Scene — renders based on current form

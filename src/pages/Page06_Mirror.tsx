@@ -232,7 +232,7 @@ function RadarPanel({ values, dwell, logs, visitTime }: { values: number[]; dwel
   )
 }
 
-export default function Page06_Mirror({ behaviorLog, currentPageVisitTime, analysisData, onNavigate }: Props) {
+export default function Page06_Mirror({ behaviorLog, currentPageVisitTime, analysisData }: Props) {
   const totalDwell = [...behaviorLog, { page: 6, title: 'MIRROR', dwellTime: currentPageVisitTime }].reduce((s, l) => s + l.dwellTime, 0)
   const emotions = analysisData?.emotions ?? { loneliness: 40, fatigue: 50, social_connection: 30, screen_exposure: 60 }
   const radarValues = [emotions.loneliness, emotions.fatigue, emotions.social_connection, emotions.screen_exposure, Math.min(100, Math.round((totalDwell / 300) * 100))]

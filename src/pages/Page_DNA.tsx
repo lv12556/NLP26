@@ -184,7 +184,7 @@ function DNAHelix({
 
   useMemo(() => {
     if (!rungRef.current || !sphereRef.current) return
-    pairs.forEach((pair, i) => {
+    pairs.forEach((_pair, i) => {
       const p1 = helixPos(i, totalPairs, 'top')
       const p2 = helixPos(i, totalPairs, 'bottom')
       const mid = p1.clone().add(p2).multiplyScalar(0.5)
